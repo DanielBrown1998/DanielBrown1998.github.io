@@ -1,111 +1,79 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Daniel Brown, desenvolvedor mobile Flutter. Doctor Meddie, Studie, Vendedor BeSmart e Parceiros BeSmart.">
-  <meta name="google-site-verification" content="Ow8pg7VcISVeFkY7JmF4O3tkv8nXcmAOjuw0KS5hDno">
-  <title>Daniel Brown · Desenvolvedor Mobile Flutter</title>
-  <link rel="icon" type="image/png" href="assets/favicon_2026.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daniel Brown, desenvolvedor mobile Flutter. Arquitetura, liderança técnica e projetos.">
+<meta name="google-site-verification" content="Ow8pg7VcISVeFkY7JmF4O3tkv8nXcmAOjuw0KS5hDno">
+<title>Daniel Brown · Desenvolvedor Mobile Flutter</title>
+<link rel="icon" type="image/png" href="assets/favicon_2026.png">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top wrap">
-  <a class="brand" href="#inicio">daniel<span>.</span>brown</a>
-  <nav aria-label="Principal">
-    <a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a>
-  </nav>
+<a class="brand" href="#inicio"><img src="assets/image/perfil.png" alt="" width="44" height="44">Daniel Brown</a>
+<nav aria-label="Principal"><a href="#arquitetura">Arquitetura</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav>
 </header>
-
 <main id="inicio">
-  <section class="hero wrap">
-    <div>
-      <p class="kicker">Desenvolvedor Mobile · Flutter &amp; Dart</p>
-      <h1>Apps do produto à <em>publicação na loja.</em></h1>
-      <p class="lead">Desenvolvo para Android, iOS e web, com Clean Architecture, testes e CI/CD. Hoje na InvestSmart e na Doctor Meddie.</p>
-      <p class="actions">
-        <a class="btn" href="#projetos">Ver projetos</a>
-        <a class="btn ghost" href="curriculo_daniel_brown_ATS_v2.pdf" target="_blank" rel="noopener">Currículo (PDF)</a>
-      </p>
-    </div>
-    <img class="portrait" src="assets/image/perfil.png" alt="Foto de Daniel Brown">
-  </section>
+<section class="hero wrap">
+<div>
+<h1>Arquitetura mobile que aguenta o produto crescer.</h1>
+<p class="lead">Sou Daniel Brown, desenvolvedor Flutter. Cuido da frente mobile da Doctor Meddie, desenvolvo na InvestSmart e lidero o mobile da STEM.</p>
+<p class="actions"><a class="btn" href="#projetos">Ver projetos</a><a class="btn ghost" href="curriculo_daniel_brown_ATS_v2.pdf" target="_blank" rel="noopener">Currículo (PDF)</a></p>
+</div>
+<figure class="layers">
+<svg viewBox="0 0 420 420" role="img" aria-label="Clean Architecture: apresentação e dados dependem do domínio">
+<g class="ring r1"><rect x="10" y="10" width="400" height="400" rx="28"/><text x="210" y="44">main: injeção de dependências</text></g>
+<g class="ring r2"><rect x="38" y="66" width="344" height="92" rx="16"/><text x="210" y="100">apresentação</text><text class="sub" x="210" y="126">telas e ViewModels</text></g>
+<g class="ring r3"><rect x="38" y="290" width="344" height="92" rx="16"/><text x="210" y="338">dados</text><text class="sub" x="210" y="364">APIs e banco local</text></g>
+<g class="core"><rect x="108" y="188" width="204" height="72" rx="36"/><text x="210" y="221">domínio</text><text class="sub" x="210" y="244">regras de negócio</text></g>
+<path class="dep" d="M210 158V182"/><path class="dep" d="M210 290V266"/>
+<path class="head" d="M203 177l7 9 7-9M203 271l7-9 7 9"/>
+</svg>
+<figcaption>As dependências apontam para o domínio.</figcaption>
+</figure>
+</section>
 
-  <section class="wrap" id="projetos">
-    <h2>Projetos</h2>
+<section class="wrap" id="arquitetura">
+<h2>Decisões que tomo</h2>
+<div class="decisions"><div class="decision reveal"><h3>Várias frentes no mesmo app</h3><p>Monorepo com Melos, separando pacotes, e navegação entre funcionalidades com GoRouter.</p></div><div class="decision reveal"><h3>Regras de negócio que sobrevivem à interface</h3><p>Clean Architecture com domínio isolado. Traduções não entram nas camadas de domínio e dados.</p></div><div class="decision reveal"><h3>Dependências com ciclo de vida claro</h3><p>GetIt para o domínio e Riverpod para os ViewModels, no padrão Command com MVVM.</p></div><div class="decision reveal"><h3>Entrega que se repete sem surpresa</h3><p>Testes automatizados e CI/CD com Codemagic e GitHub Actions.</p></div></div>
+</section>
 
-    <article class="project meddie">
-      <div>
-        <p class="kicker">Healthtech · Miami</p>
-        <h3>Doctor Meddie</h3>
-        <p>Aplicativo para descobrir procedimentos, gerenciar consultas e conversar com especialistas.</p>
-        <ul><li>Responsável pela frente mobile</li><li>Monorepo com Melos e Clean Architecture</li><li>Testes automatizados e CI/CD</li></ul>
-        <p class="tags"><span>Flutter</span><span>BLoC</span><span>Riverpod</span><span>Codemagic</span></p>
-      </div>
-      <div class="media">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/image/doctor-meddie-app-demo-poster.jpg">
-          <img class="phone" src="assets/image/doctor-meddie-app-demo.gif" alt="Demonstração do app Doctor Meddie" loading="lazy">
-        </picture>
-      </div>
-    </article>
+<section class="wrap" id="projetos">
+<div class="bar"><h2>Projetos</h2>
+<div class="controls"><button type="button" class="btn ghost" data-dir="-1">Anterior</button><button type="button" class="btn ghost" data-dir="1">Próximo</button></div></div>
+<div class="carousel" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Projetos">
+<article class="slide meddie" aria-label="Doctor Meddie">
+<div class="about"><h3>Doctor Meddie</h3><p class="context">Healthtech de Miami. Responsável pela frente mobile.</p><p>Aplicativo para descobrir procedimentos, gerenciar consultas e conversar com especialistas.</p><ul class="points"><li>Monorepo com Melos e Clean Architecture</li><li>Testes automatizados e CI/CD</li></ul><ul class="tags"><li>Flutter</li><li>BLoC</li><li>Riverpod</li><li>Codemagic</li></ul></div>
+<div class="media"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/image/doctor-meddie-app-demo-poster.jpg"><img class="phone" src="assets/image/doctor-meddie-app-demo.gif" alt="Demonstração do app Doctor Meddie"></picture></div>
+</article><article class="slide studie" aria-label="Studie">
+<div class="about"><h3>Studie</h3><p class="context">Projeto próprio de educação.</p><p>Planos de estudo gerados por IA, acompanhamento de progresso e temporizador. As telas são do protótipo do redesign (DS 03).</p><ul class="points"><li>Clean Architecture organizada por funcionalidade</li><li>Banco local com Sqflite e serviços Firebase</li></ul><ul class="tags"><li>Flutter</li><li>Firebase</li><li>Gemini</li><li>Sqflite</li></ul><a class="link" href="https://github.com/DanielBrown1998/studie_public" target="_blank" rel="noopener">Documentação no GitHub</a></div>
+<div class="media trio"><img class="phone" src="assets/studie/studie-1.webp" alt="Protótipo do Studie: tela inicial"><img class="phone" src="assets/studie/studie-2.webp" alt="Protótipo do Studie: trilha de Flutter"><img class="phone" src="assets/studie/studie-3.webp" alt="Protótipo do Studie: sessão de foco"></div>
+</article><article class="slide vendedor" aria-label="Vendedor BeSmart">
+<div class="about"><h3>Vendedor BeSmart</h3><p class="context">CRM comercial da InvestSmart.</p><p>CRM do time de vendas, com painel do dia, funil, quadros por etapa e ficha da venda.</p><ul class="points"><li>Login com conta Microsoft</li><li>Flutter para web e mobile</li></ul><ul class="tags"><li>Flutter</li><li>AWS Cognito</li><li>APIs REST</li></ul><a class="link" href="https://vendedor.besmart.com.br" target="_blank" rel="noopener">Abrir o Vendedor</a><p class="note">Acesso restrito à equipe.</p></div>
+<div class="media"><ol class="flow"><li style="--i:0">Painel do dia</li><li style="--i:1">Funil</li><li style="--i:2">Quadros por etapa</li><li style="--i:3">Ficha da venda</li></ol></div>
+</article><article class="slide parceiros" aria-label="Parceiros BeSmart">
+<div class="about"><h3>Parceiros BeSmart</h3><p class="context">Programa de indicações da InvestSmart.</p><p>App para parceiros comerciais indicarem clientes e acompanharem as indicações.</p><ul class="points"><li>Cadastro por CNPJ integrado ao back-end</li><li>Uma base de código para web e mobile</li></ul><ul class="tags"><li>Flutter</li><li>Feature flags</li><li>APIs REST</li></ul><a class="link" href="https://parceiros.besmart.com.br" target="_blank" rel="noopener">Abrir o Parceiros</a></div>
+<div class="media"><ol class="flow"><li style="--i:0">Cadastro por CNPJ</li><li style="--i:1">Indicação do cliente</li><li style="--i:2">Acompanhamento</li></ol></div>
+</article>
+</div>
+<div class="picker" aria-label="Escolher projeto"><button type="button" data-go="0">Doctor Meddie</button><button type="button" data-go="1">Studie</button><button type="button" data-go="2">Vendedor</button><button type="button" data-go="3">Parceiros</button></div>
+</section>
 
-    <article class="project studie">
-      <div>
-        <p class="kicker">Projeto próprio · EdTech</p>
-        <h3>Studie</h3>
-        <p>Planos de estudo gerados por IA, acompanhamento de progresso e temporizador. As telas são do protótipo do redesign (DS 03), com trilha por módulos e sessões Pomodoro.</p>
-        <ul><li>Clean Architecture organizada por funcionalidade</li><li>Banco local com Sqflite e serviços Firebase</li></ul>
-        <p class="tags"><span>Flutter</span><span>Firebase</span><span>Gemini</span><span>Sqflite</span></p>
-        <a class="link" href="https://github.com/DanielBrown1998/studie_public" target="_blank" rel="noopener">Documentação no GitHub ↗</a>
-      </div>
-      <div class="media trio">
-        <img class="phone" src="assets/studie/studie-1.webp" alt="Studie (protótipo): tela inicial com a próxima sessão" loading="lazy">
-        <img class="phone" src="assets/studie/studie-2.webp" alt="Studie (protótipo): trilha de Flutter" loading="lazy">
-        <img class="phone" src="assets/studie/studie-3.webp" alt="Studie (protótipo): sessão de foco com cronômetro" loading="lazy">
-      </div>
-    </article>
+<section class="wrap" id="experiencia">
+<h2>Experiência</h2>
+<ol class="timeline"><li class="reveal"><time>Jul 2026 – atual</time><div><h3>Desenvolvedor Mobile na InvestSmart</h3><p>Apps Flutter e web em Angular, CI/CD e contas Apple e Google.</p></div></li><li class="reveal"><time>Mar 2026 – atual</time><div><h3>Desenvolvedor Mobile Flutter na Doctor Meddie</h3><p>Arquitetura, testes e entrega mobile, em time remoto.</p></div></li><li class="reveal"><time>Set 2025 – atual</time><div><h3>Head Mobile na STEM, empresa júnior da UERJ</h3><p>Mentoria e code review para 8 desenvolvedores.</p></div></li><li class="reveal"><time>Abr 2024 – atual</time><div><h3>Monitor de Arquitetura de Computadores na UERJ</h3><p>Apoio a mais de 40 alunos.</p></div></li><li class="reveal"><time>2022 – 2028</time><div><h3>Ciência da Computação na UERJ</h3><p>Bacharelado em andamento.</p></div></li></ol>
+<ul class="tags"><li>Flutter</li><li>Dart</li><li>Kotlin</li><li>Angular</li><li>Clean Architecture</li><li>SOLID</li><li>BLoC</li><li>Riverpod</li><li>Firebase</li><li>AWS Cognito</li><li>GitHub Actions</li><li>Codemagic</li></ul>
+</section>
 
-    <div class="pair">
-      <article class="card">
-        <p class="kicker">InvestSmart · CRM comercial</p>
-        <h3>Vendedor BeSmart</h3>
-        <p>CRM do time de vendas, com painel do dia, funil, quadros por etapa e ficha da venda.</p>
-        <ul><li>Login com conta Microsoft</li><li>Flutter para web e mobile</li></ul>
-        <p class="tags"><span>Flutter</span><span>AWS Cognito</span><span>APIs REST</span></p>
-        <a class="link" href="https://vendedor.besmart.com.br" target="_blank" rel="noopener">Abrir o Vendedor ↗</a>
-        <small>Acesso restrito à equipe.</small>
-      </article>
-      <article class="card">
-        <p class="kicker">InvestSmart · Indicações</p>
-        <h3>Parceiros BeSmart</h3>
-        <p>App para parceiros comerciais indicarem clientes e acompanharem as indicações.</p>
-        <ul><li>Cadastro por CNPJ integrado ao back-end</li><li>Uma base de código para web e mobile</li></ul>
-        <p class="tags"><span>Flutter</span><span>Feature flags</span><span>APIs REST</span></p>
-        <a class="link" href="https://parceiros.besmart.com.br" target="_blank" rel="noopener">Abrir o Parceiros ↗</a>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap" id="experiencia">
-    <h2>Experiência</h2>
-    <ol class="timeline">
-      <li><time>Jul 2026 – atual</time><div><h4>Desenvolvedor Mobile · InvestSmart</h4><p>Apps Flutter e web em Angular, CI/CD e contas Apple e Google.</p></div></li>
-      <li><time>Mar 2026 – atual</time><div><h4>Desenvolvedor Mobile Flutter · Doctor Meddie</h4><p>Arquitetura, testes e entrega mobile, em time remoto.</p></div></li>
-      <li><time>Set 2025 – atual</time><div><h4>Head Mobile · STEM, empresa júnior da UERJ</h4><p>Mentoria e code review para 8 desenvolvedores.</p></div></li>
-      <li><time>Abr 2024 – atual</time><div><h4>Monitor de Arquitetura de Computadores · UERJ</h4><p>Apoio a mais de 40 alunos.</p></div></li>
-      <li><time>2022 – 2028</time><div><h4>Ciência da Computação · UERJ</h4><p>Bacharelado em andamento.</p></div></li>
-    </ol>
-    <p class="tags stack"><span>Flutter</span><span>Dart</span><span>Kotlin</span><span>Angular</span><span>Clean Architecture</span><span>SOLID</span><span>BLoC</span><span>Riverpod</span><span>Firebase</span><span>AWS Cognito</span><span>GitHub Actions</span><span>Codemagic</span></p>
-  </section>
-
-  <section class="contact" id="contato">
-    <div class="wrap">
-      <h2>Vamos conversar?</h2>
-      <a class="btn" href="mailto:daniel.brown.dev1998@gmail.com">daniel.brown.dev1998@gmail.com</a>
-      <p><a href="https://github.com/DanielBrown1998" target="_blank" rel="noopener">GitHub ↗</a> <a href="https://www.linkedin.com/in/daniel-brown-rodrigues-m-dos-passos" target="_blank" rel="noopener">LinkedIn ↗</a></p>
-    </div>
-  </section>
+<section class="contact" id="contato"><div class="wrap">
+<h2>Vamos conversar?</h2>
+<a class="btn" href="mailto:daniel.brown.dev1998@gmail.com">daniel.brown.dev1998@gmail.com</a>
+<p><a class="link" href="https://github.com/DanielBrown1998" target="_blank" rel="noopener">GitHub</a> <a class="link" href="https://www.linkedin.com/in/daniel-brown-rodrigues-m-dos-passos" target="_blank" rel="noopener">LinkedIn</a></p>
+<p><a href="ds.html">Design system deste site</a></p>
+</div></section>
 </main>
+<script src="app.js"></script>
 </body>
 </html>
