@@ -1,22 +1,23 @@
 /* Daniel Brown · Design System. Referência visual em ds.html */
-@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Plex";src:url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Plex";src:url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Bebas";src:url(assets/fonts/bebas-neue-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open";src:url(assets/fonts/open-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open";src:url(assets/fonts/open-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Open";src:url(assets/fonts/open-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
+  color-scheme:light;
   /* cor */
-  --petrol:#0c2b33; --signal:#0a66c2; --core:#f2a900; --mist:#eef3f2; --white:#fff;
-  --bg:var(--mist); --surface:var(--white); --ink:var(--petrol); --muted:#4d646b; --line:#cddbda; --accent:var(--signal); --on-accent:#fff;
+  --violet:#4a49e0; --slate:#5a5e78; --paper:#fbfbf9; --wash:#eeeefb; --white:#fff;
+  --bg:var(--paper); --surface:var(--white); --ink:#383b52; --muted:var(--slate); --line:#e2e2ee; --accent:var(--violet); --core:var(--violet); --on-accent:#fff;
   /* tipo */
-  --display:"Bricolage",system-ui,sans-serif; --body:"Plex",system-ui,sans-serif;
-  --t-xl:clamp(2.4rem,4.8vw,3.8rem); --t-l:clamp(1.9rem,3.6vw,2.7rem); --t-m:1.35rem; --t-base:1.0625rem; --t-s:.875rem;
+  --display:"Bebas",Impact,sans-serif; --body:"Open",system-ui,sans-serif;
+  --t-xl:clamp(5rem,17.5vw,15rem); --t-l:clamp(3rem,7vw,5.5rem); --t-m:1.9rem; --t-base:1.0625rem; --t-s:.875rem;
   /* espaço (base 8) */
   --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem; --s6:6rem;
   /* forma */
-  --r-control:999px; --r-surface:36px;
+  --r-control:4px; --r-surface:8px;
   /* movimento */
   --ease:cubic-bezier(.22,1,.36,1); --fast:250ms; --slow:900ms;
 }
-@media (prefers-color-scheme:dark){:root{--bg:#081b21;--surface:#0f2a32;--ink:#e8f1f0;--muted:#9db6bb;--line:#21454f;--accent:#6fb6ff;--on-accent:#06202a}}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-base)/1.65 var(--body)}
