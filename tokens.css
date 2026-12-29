@@ -1,0 +1,35 @@
+/* Daniel Brown · Design System. Referência visual em ds.html */
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Plex";src:url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  /* cor */
+  --petrol:#0c2b33; --signal:#0a66c2; --core:#f2a900; --mist:#eef3f2; --white:#fff;
+  --bg:var(--mist); --surface:var(--white); --ink:var(--petrol); --muted:#4d646b; --line:#cddbda; --accent:var(--signal); --on-accent:#fff;
+  /* tipo */
+  --display:"Bricolage",system-ui,sans-serif; --body:"Plex",system-ui,sans-serif;
+  --t-xl:clamp(2.4rem,4.8vw,3.8rem); --t-l:clamp(1.9rem,3.6vw,2.7rem); --t-m:1.35rem; --t-base:1.0625rem; --t-s:.875rem;
+  /* espaço (base 8) */
+  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem; --s6:6rem;
+  /* forma */
+  --r-control:999px; --r-surface:36px;
+  /* movimento */
+  --ease:cubic-bezier(.22,1,.36,1); --fast:250ms; --slow:900ms;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#081b21;--surface:#0f2a32;--ink:#e8f1f0;--muted:#9db6bb;--line:#21454f;--accent:#6fb6ff;--on-accent:#06202a}}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-base)/1.65 var(--body)}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.14;letter-spacing:-.005em;word-spacing:.08em;margin:0 0 var(--s2);text-wrap:balance}
+h1{font-size:var(--t-xl);font-weight:750}
+h2{font-size:var(--t-l);font-weight:700}
+h3{font-size:var(--t-m);font-weight:700;line-height:1.25}
+:focus-visible{outline:3px solid var(--core);outline-offset:3px}
+.btn{display:inline-block;font:600 var(--t-base)/1.2 var(--body);padding:.85rem 1.35rem;border-radius:var(--r-control);border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);text-decoration:none;cursor:pointer;overflow-wrap:anywhere;transition:transform var(--fast) var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s1);padding:0;margin:var(--s3) 0;list-style:none}
+.tags li{font-size:var(--t-s);padding:.15rem .7rem;border:1px solid var(--line);border-radius:var(--r-control)}
+.link{font-weight:600;color:var(--accent);text-underline-offset:4px}
