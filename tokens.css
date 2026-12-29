@@ -12,9 +12,9 @@
   /* espaço (base 8) */
   --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem; --s6:6rem;
   /* forma */
-  --r-control:8px; --r-surface:16px;
+  --r-control:999px; --r-surface:36px;
   /* movimento */
-  --ease:cubic-bezier(.2,.8,.2,1); --fast:180ms; --slow:700ms;
+  --ease:cubic-bezier(.22,1,.36,1); --fast:250ms; --slow:900ms;
 }
 @media (prefers-color-scheme:dark){:root{--bg:#081b21;--surface:#0f2a32;--ink:#e8f1f0;--muted:#9db6bb;--line:#21454f;--accent:#6fb6ff;--on-accent:#06202a}}
 
