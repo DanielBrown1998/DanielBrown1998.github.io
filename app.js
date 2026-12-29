@@ -10,6 +10,7 @@ function show(i) {
   current = i;
   slides.forEach((s, n) => { s.classList.toggle('on', n === i); s.inert = n !== i; });
   picks.forEach((p, n) => p.setAttribute('aria-current', n === i));
+  carousel.style.height = slides[i].offsetHeight + 'px';
   arrows.forEach(a => a.disabled = +a.dataset.dir < 0 ? i === 0 : i === slides.length - 1);
 }
 function go(i) {
@@ -90,3 +91,16 @@ $('net').addEventListener('click', e => {
   paint(online ? (pending ? 'Rede de volta. Enviando a fila.' : 'Rede ligada.') : 'Rede desligada. Crie registros: eles ficam na fila.');
   flush();
 });
+
+// ajusta a altura do carrossel ao slide atual
+const fit = () => carousel.style.height = slides[current].offsetHeight + 'px';
+new ResizeObserver(fit).observe(document.querySelector('main'));
+slides.forEach(s => new ResizeObserver(fit).observe(s));
+
+// ampliar telas do protótipo
+const viewer = document.querySelector('.viewer');
+document.querySelectorAll('.zoom').forEach(z => z.addEventListener('click', () => {
+  const img = z.querySelector('img'), big = viewer.querySelector('img');
+  big.src = img.src; big.alt = img.alt; viewer.showModal();
+}));
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });

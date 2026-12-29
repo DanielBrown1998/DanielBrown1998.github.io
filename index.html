@@ -69,10 +69,10 @@
 <div class="carousel" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Projetos">
 <article class="slide meddie" aria-label="Doctor Meddie">
 <div class="about"><h3>Doctor Meddie</h3><p class="context">Healthtech de Miami. Responsável pela frente mobile.</p><p>Aplicativo para descobrir procedimentos, gerenciar consultas e conversar com especialistas.</p><ul class="points"><li>Monorepo com Melos e Clean Architecture</li><li>Testes automatizados e CI/CD</li></ul><ul class="tags"><li>Flutter</li><li>BLoC</li><li>Riverpod</li><li>Codemagic</li></ul></div>
-<div class="media"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/image/doctor-meddie-app-demo-poster.jpg"><img class="phone" src="assets/image/doctor-meddie-app-demo.gif" alt="Demonstração do app Doctor Meddie"></picture></div>
+<div class="media"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/image/meddie-tela-poster.jpg"><img class="phone meddie-phone" src="assets/image/meddie-tela.gif" width="190" height="412" alt="Demonstração do app Doctor Meddie"></picture></div>
 </article><article class="slide studie" aria-label="Studie">
 <div class="about"><h3>Studie</h3><p class="context">Projeto próprio de educação.</p><p>Planos de estudo gerados por IA, progresso e temporizador, com back-end próprio em Go. As telas são do protótipo do redesign (DS 03).</p><ul class="points"><li>Cloud Functions stateless em Go, que escalam sem guardar sessão</li><li>PostgreSQL no back-end e Sqflite no aparelho</li><li>Clean Architecture organizada por funcionalidade</li></ul><ul class="tags"><li>Flutter</li><li>Go</li><li>Cloud Functions</li><li>PostgreSQL</li><li>Firebase</li><li>Gemini</li></ul><a class="link" href="https://github.com/DanielBrown1998/studie_public" target="_blank" rel="noopener">Documentação no GitHub</a></div>
-<div class="media trio"><img class="phone" src="assets/studie/studie-1.webp" alt="Protótipo do Studie: tela inicial"><img class="phone" src="assets/studie/studie-2.webp" alt="Protótipo do Studie: trilha de Flutter"><img class="phone" src="assets/studie/studie-3.webp" alt="Protótipo do Studie: sessão de foco"></div>
+<div class="media trio"><button type="button" class="zoom" aria-label="Ampliar: Protótipo do Studie: tela inicial"><img class="phone" src="assets/studie/studie-1.webp" alt="Protótipo do Studie: tela inicial"></button><button type="button" class="zoom" aria-label="Ampliar: Protótipo do Studie: trilha de Flutter"><img class="phone" src="assets/studie/studie-2.webp" alt="Protótipo do Studie: trilha de Flutter"></button><button type="button" class="zoom" aria-label="Ampliar: Protótipo do Studie: sessão de foco"><img class="phone" src="assets/studie/studie-3.webp" alt="Protótipo do Studie: sessão de foco"></button></div>
 </article><article class="slide vendedor" aria-label="Vendedor BeSmart">
 <div class="about"><h3>Vendedor BeSmart</h3><p class="context">CRM comercial da InvestSmart.</p><p>CRM do time de vendas, com painel do dia, funil, quadros por etapa e ficha da venda.</p><ul class="points"><li>Login com conta Microsoft</li><li>Flutter para web e mobile</li></ul><ul class="tags"><li>Flutter</li><li>AWS Cognito</li><li>APIs REST</li></ul><a class="link" href="https://vendedor.besmart.com.br" target="_blank" rel="noopener">Abrir o Vendedor</a><p class="note">Acesso restrito à equipe.</p></div>
 <div class="media"><ol class="flow"><li style="--i:0">Painel do dia</li><li style="--i:1">Funil</li><li style="--i:2">Quadros por etapa</li><li style="--i:3">Ficha da venda</li></ol></div>
@@ -102,6 +102,7 @@
 <p><a href="ds.html">Design system deste site</a></p>
 </div></section>
 </main>
+<dialog class="viewer" aria-label="Tela ampliada"><form method="dialog"><button class="btn">Fechar</button></form><img src="" alt=""></dialog>
 <script src="app.js"></script>
 </body>
 </html>
