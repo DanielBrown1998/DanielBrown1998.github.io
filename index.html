@@ -13,7 +13,7 @@
 <body>
 <header class="top wrap">
 <a class="brand" href="#inicio"><img src="assets/image/perfil.png" alt="" width="44" height="44">Daniel Brown</a>
-<nav aria-label="Principal"><a href="#arquitetura">Arquitetura</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav>
+<nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav>
 </header>
 <main id="inicio">
 <section class="hero wrap">
@@ -33,11 +33,6 @@
 </svg>
 <figcaption>As dependências apontam para o domínio.</figcaption>
 </figure>
-</section>
-
-<section class="wrap" id="arquitetura">
-<h2>Decisões que tomo</h2>
-<div class="decisions"><div class="decision reveal"><h3>Várias frentes no mesmo app</h3><p>Monorepo com Melos, separando pacotes, e navegação entre funcionalidades com GoRouter.</p></div><div class="decision reveal"><h3>Regras de negócio que sobrevivem à interface</h3><p>Clean Architecture com domínio isolado. Traduções não entram nas camadas de domínio e dados.</p></div><div class="decision reveal"><h3>Dependências com ciclo de vida claro</h3><p>GetIt para o domínio e Riverpod para os ViewModels, no padrão Command com MVVM.</p></div><div class="decision reveal"><h3>Entrega que se repete sem surpresa</h3><p>Testes automatizados e CI/CD com Codemagic e GitHub Actions.</p></div></div>
 </section>
 
 <section class="wrap" id="projetos">
