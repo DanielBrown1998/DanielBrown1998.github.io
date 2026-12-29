@@ -13,12 +13,15 @@
 <main class="wrap ds">
 <p><a class="link" href="index.html">Voltar ao portfólio</a></p>
 <h1>Design system</h1>
-<p class="lead">Tokens em tokens.css. O tema escuro troca os valores semânticos, e os componentes não mudam.</p>
-<h2>Cores</h2><ul class="swatches"><li><span style="background:#0c2b33"></span><b>Petrol</b> #0c2b33<br>texto e contraste</li><li><span style="background:#0a66c2"></span><b>Signal</b> #0a66c2<br>ações e links</li><li><span style="background:#f2a900"></span><b>Core</b> #f2a900<br>domínio e foco</li><li><span style="background:#eef3f2"></span><b>Mist</b> #eef3f2<br>fundo</li><li><span style="background:#ffffff"></span><b>White</b> #ffffff<br>superfícies</li></ul>
-<h2>Tipografia</h2><h1>Bricolage Grotesque, títulos</h1><h2>Título de seção</h2><h3>Título de item</h3><p>IBM Plex Sans no texto corrido, com linhas de até 70 caracteres.</p>
-<h2>Espaço e forma</h2><p>Escala de base 8: 8, 16, 24, 40, 64 e 96 px. Controles em pílula e superfícies com raio de 36 px. Formas orgânicas marcam o domínio e as mídias.</p>
+<p class="lead">Tokens em tokens.css. Tema claro, tipografia grande e uma única cor de destaque.</p>
+<h2>Cores</h2><ul class="swatches"><li><span style="background:#4a49e0"></span><b>Violeta</b> #4a49e0<br>títulos e ações</li><li><span style="background:#5a5e78"></span><b>Ardósia</b> #5a5e78<br>texto de apoio</li><li><span style="background:#383b52"></span><b>Tinta</b> #383b52<br>texto</li><li><span style="background:#fbfbf9"></span><b>Papel</b> #fbfbf9<br>fundo</li><li><span style="background:#eeeefb"></span><b>Névoa</b> #eeeefb<br>mídias</li></ul>
+<h2>Tipografia</h2><h1>Bebas Neue, títulos</h1><h2>Título de seção</h2><h3>Título de item</h3><p>Open Sans no texto corrido, com linhas de até 70 caracteres.</p>
+<h2>Espaço e forma</h2><p>Escala de base 8: 8, 16, 24, 40, 64 e 96 px. Cantos quase retos, fotos em preto e branco com recorte em ângulo.</p>
 <h2>Componentes</h2><p class="actions"><button class="btn">Primário</button><button class="btn ghost">Secundário</button></p><ul class="tags"><li>Flutter</li><li>Dart</li></ul>
 <h2>Movimento</h2><p>250 ms para resposta a toque e 900 ms para entradas, com a curva cubic-bezier(.22,1,.36,1). Com movimento reduzido no sistema, tudo aparece parado.</p>
+<h3>Título cinético</h3><p>Letra cheia e letra vazada ondulam em fases opostas, uma depois da outra. Use só no nome ou em um título por tela.</p><h1><span data-kinetic>Daniel</span></h1>
+<h3>Roda de cartas</h3><p>A roda para, gira uma posição em 800 ms com cubic-bezier(.76,0,.24,1) e para de novo, a cada 2,2 s. Pausa com o ponteiro em cima, com foco ou pelo botão.</p><p><button type="button" class="btn ghost motion-toggle" data-motion-toggle aria-pressed="false">Pausar animações</button></p>
 </main>
+<script src="motion.js" defer></script>
 </body>
 </html>
