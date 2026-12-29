@@ -58,3 +58,35 @@ addEventListener('pointerup', e => {
 });
 carousel.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
 carousel.addEventListener('dragstart', e => e.preventDefault());
+
+// demonstração de offline-first com outbox
+const $ = id => document.getElementById(id);
+let online = true, saved = 0, pending = 0, synced = 0, timer = null;
+function paint(msg) {
+  $('saved').textContent = saved; $('pending').textContent = pending; $('synced').textContent = synced;
+  $('dots').innerHTML = '<s></s>'.repeat(Math.min(pending, 12));
+  if (msg) $('status').textContent = msg;
+}
+function flush() {
+  if (timer || !online || !pending) return;
+  timer = setTimeout(() => {
+    timer = null;
+    if (!online) return;
+    pending--; synced++;
+    paint(pending ? 'Enviando a fila, um evento por vez.' : 'Tudo sincronizado.');
+    flush();
+  }, 700);
+}
+$('send').addEventListener('click', () => {
+  saved++; pending++;
+  paint(online ? 'Salvo no aparelho. Enviando para a API.' : 'Sem rede: salvo no aparelho e guardado na fila.');
+  flush();
+});
+$('net').addEventListener('click', e => {
+  online = !online;
+  e.target.textContent = online ? 'Desligar a rede' : 'Ligar a rede';
+  e.target.setAttribute('aria-pressed', !online);
+  $('pipe').classList.toggle('offline', !online);
+  paint(online ? (pending ? 'Rede de volta. Enviando a fila.' : 'Rede ligada.') : 'Rede desligada. Crie registros: eles ficam na fila.');
+  flush();
+});

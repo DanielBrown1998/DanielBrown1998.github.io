@@ -13,13 +13,13 @@
 <body>
 <header class="top wrap">
 <a class="brand" href="#inicio"><img src="assets/image/perfil.png" alt="" width="44" height="44">Daniel Brown</a>
-<nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav>
+<nav aria-label="Principal"><a href="#arquitetura">Arquitetura</a><a href="#projetos">Projetos</a><a href="#tecnologias">Tecnologias</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav>
 </header>
 <main id="inicio">
 <section class="hero wrap">
 <div>
 <h1>Arquitetura mobile que aguenta o produto crescer.</h1>
-<p class="lead">Sou Daniel Brown, desenvolvedor Flutter. Cuido da frente mobile da Doctor Meddie, desenvolvo na InvestSmart e lidero o mobile da STEM.</p>
+<p class="lead">Sou Daniel Brown. Tomo decisões de arquitetura e levo até a entrega, com Flutter no app e Go no back-end.</p>
 <p class="actions"><a class="btn" href="#projetos">Ver projetos</a><a class="btn ghost" href="curriculo_daniel_brown_ATS_v2.pdf" target="_blank" rel="noopener">Currículo (PDF)</a></p>
 </div>
 <figure class="layers">
@@ -35,6 +35,34 @@
 </figure>
 </section>
 
+<section class="wrap" id="arquitetura">
+<h2>Cada app pede a sua arquitetura</h2>
+<p class="intro">Escolho a solução pelo problema: rede instável, trabalho pesado, regra que muda, entrega arriscada.</p>
+<div class="outbox reveal">
+<div class="outbox-about">
+<h3>Offline-first com outbox pattern</h3>
+<p>A ação é gravada no aparelho junto com um evento na outbox. A tela responde na hora, e a fila é enviada quando há rede.</p>
+<p class="actions"><button type="button" class="btn" id="send">Criar registro</button><button type="button" class="btn ghost" id="net" aria-pressed="false">Desligar a rede</button></p>
+<p class="status" id="status" role="status">Rede ligada. Crie um registro para ver o caminho.</p>
+</div>
+<div class="pipe" id="pipe">
+<div class="node"><b>Cache local</b><span><i id="saved">0</i> salvos</span></div>
+<div class="link-line"></div>
+<div class="node queue"><b>Outbox</b><span><i id="pending">0</i> na fila</span><div id="dots"></div></div>
+<div class="link-line out"></div>
+<div class="node"><b>API</b><span><i id="synced">0</i> recebidos</span></div>
+</div>
+</div>
+<div class="solutions">
+<div class="solution reveal"><h3>Concorrência sem travar a tela</h3><p>Trabalho pesado vai para isolates no Dart. No back-end, goroutines com cancelamento por context.</p></div>
+<div class="solution reveal"><h3>Design patterns como solução</h3><dl>
+<div><dt>Command</dt><dd>cada ação da tela tem estado de execução e erro</dd></div>
+<div><dt>Decorator e Proxy</dt><dd>cache, log e permissão sem tocar na regra de negócio</dd></div>
+<div><dt>Outbox</dt><dd>nenhuma escrita se perde quando a rede cai</dd></div></dl></div>
+<div class="solution reveal"><h3>Entrega com risco controlado</h3><p>Feature flags separam publicar de liberar. GitHub Actions roda testes, build e publicação a cada mudança.</p></div>
+</div>
+</section>
+
 <section class="wrap" id="projetos">
 <div class="bar"><h2>Projetos</h2>
 <div class="controls"><button type="button" class="btn ghost" data-dir="-1">Anterior</button><button type="button" class="btn ghost" data-dir="1">Próximo</button></div></div>
@@ -43,7 +71,7 @@
 <div class="about"><h3>Doctor Meddie</h3><p class="context">Healthtech de Miami. Responsável pela frente mobile.</p><p>Aplicativo para descobrir procedimentos, gerenciar consultas e conversar com especialistas.</p><ul class="points"><li>Monorepo com Melos e Clean Architecture</li><li>Testes automatizados e CI/CD</li></ul><ul class="tags"><li>Flutter</li><li>BLoC</li><li>Riverpod</li><li>Codemagic</li></ul></div>
 <div class="media"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/image/doctor-meddie-app-demo-poster.jpg"><img class="phone" src="assets/image/doctor-meddie-app-demo.gif" alt="Demonstração do app Doctor Meddie"></picture></div>
 </article><article class="slide studie" aria-label="Studie">
-<div class="about"><h3>Studie</h3><p class="context">Projeto próprio de educação.</p><p>Planos de estudo gerados por IA, acompanhamento de progresso e temporizador. As telas são do protótipo do redesign (DS 03).</p><ul class="points"><li>Clean Architecture organizada por funcionalidade</li><li>Banco local com Sqflite e serviços Firebase</li></ul><ul class="tags"><li>Flutter</li><li>Firebase</li><li>Gemini</li><li>Sqflite</li></ul><a class="link" href="https://github.com/DanielBrown1998/studie_public" target="_blank" rel="noopener">Documentação no GitHub</a></div>
+<div class="about"><h3>Studie</h3><p class="context">Projeto próprio de educação.</p><p>Planos de estudo gerados por IA, progresso e temporizador, com back-end próprio em Go. As telas são do protótipo do redesign (DS 03).</p><ul class="points"><li>Cloud Functions stateless em Go, que escalam sem guardar sessão</li><li>PostgreSQL no back-end e Sqflite no aparelho</li><li>Clean Architecture organizada por funcionalidade</li></ul><ul class="tags"><li>Flutter</li><li>Go</li><li>Cloud Functions</li><li>PostgreSQL</li><li>Firebase</li><li>Gemini</li></ul><a class="link" href="https://github.com/DanielBrown1998/studie_public" target="_blank" rel="noopener">Documentação no GitHub</a></div>
 <div class="media trio"><img class="phone" src="assets/studie/studie-1.webp" alt="Protótipo do Studie: tela inicial"><img class="phone" src="assets/studie/studie-2.webp" alt="Protótipo do Studie: trilha de Flutter"><img class="phone" src="assets/studie/studie-3.webp" alt="Protótipo do Studie: sessão de foco"></div>
 </article><article class="slide vendedor" aria-label="Vendedor BeSmart">
 <div class="about"><h3>Vendedor BeSmart</h3><p class="context">CRM comercial da InvestSmart.</p><p>CRM do time de vendas, com painel do dia, funil, quadros por etapa e ficha da venda.</p><ul class="points"><li>Login com conta Microsoft</li><li>Flutter para web e mobile</li></ul><ul class="tags"><li>Flutter</li><li>AWS Cognito</li><li>APIs REST</li></ul><a class="link" href="https://vendedor.besmart.com.br" target="_blank" rel="noopener">Abrir o Vendedor</a><p class="note">Acesso restrito à equipe.</p></div>
@@ -56,10 +84,14 @@
 <div class="picker" aria-label="Escolher projeto"><button type="button" data-go="0">Doctor Meddie</button><button type="button" data-go="1">Studie</button><button type="button" data-go="2">Vendedor</button><button type="button" data-go="3">Parceiros</button></div>
 </section>
 
+<section class="wrap" id="tecnologias">
+<h2>Tecnologias que costumo usar</h2>
+<ul class="tech"><li class="reveal"><img src="assets/icons/flutter.svg" alt="" width="36" height="36"><b>Flutter</b><span>apps Android, iOS e web</span></li><li class="reveal"><img src="assets/icons/dart.svg" alt="" width="36" height="36"><b>Dart</b><span>linguagem e isolates</span></li><li class="reveal"><img src="assets/icons/go.svg" alt="" width="36" height="36"><b>Go</b><span>APIs e funções</span></li><li class="reveal"><img src="assets/icons/postgresql.svg" alt="" width="36" height="36"><b>PostgreSQL</b><span>dados relacionais</span></li><li class="reveal"><img src="assets/icons/firebase.svg" alt="" width="36" height="36"><b>Firebase</b><span>serviços do app</span></li><li class="reveal"><img src="assets/icons/googlecloud.svg" alt="" width="36" height="36"><b>Cloud Functions</b><span>back-end stateless</span></li><li class="reveal"><img src="assets/icons/github.svg" alt="" width="36" height="36"><b>Git e GitHub</b><span>versionamento e revisão</span></li><li class="reveal"><img src="assets/icons/githubactions.svg" alt="" width="36" height="36"><b>GitHub Actions</b><span>CI/CD</span></li></ul>
+</section>
+
 <section class="wrap" id="experiencia">
 <h2>Experiência</h2>
 <ol class="timeline"><li class="reveal"><time>Jul 2026 – atual</time><div><h3>Desenvolvedor Mobile na InvestSmart</h3><p>Apps Flutter e web em Angular, CI/CD e contas Apple e Google.</p></div></li><li class="reveal"><time>Mar 2026 – atual</time><div><h3>Desenvolvedor Mobile Flutter na Doctor Meddie</h3><p>Arquitetura, testes e entrega mobile, em time remoto.</p></div></li><li class="reveal"><time>Set 2025 – atual</time><div><h3>Head Mobile na STEM, empresa júnior da UERJ</h3><p>Mentoria e code review para 8 desenvolvedores.</p></div></li><li class="reveal"><time>Abr 2024 – atual</time><div><h3>Monitor de Arquitetura de Computadores na UERJ</h3><p>Apoio a mais de 40 alunos.</p></div></li><li class="reveal"><time>2022 – 2028</time><div><h3>Ciência da Computação na UERJ</h3><p>Bacharelado em andamento.</p></div></li></ol>
-<ul class="tags"><li>Flutter</li><li>Dart</li><li>Kotlin</li><li>Angular</li><li>Clean Architecture</li><li>SOLID</li><li>BLoC</li><li>Riverpod</li><li>Firebase</li><li>AWS Cognito</li><li>GitHub Actions</li><li>Codemagic</li></ul>
 </section>
 
 <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48C180 -4 380 -4 600 40S1040 100 1240 56C1330 36 1390 30 1440 36V90H0Z"/></svg>
