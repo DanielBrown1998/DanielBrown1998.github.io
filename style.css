@@ -221,3 +221,43 @@ h1,h2,h3{font-family:var(--display);font-weight:400}
 @media (max-width:820px){.hero h1{justify-content:stretch}.hero h1 .last{justify-self:end}}
 .timeline li:not(:last-child)::after{mask:none;left:15px;width:2px}
 .timeline li::before{border-radius:0;box-shadow:none}
+
+/* movimento: título cinético */
+.k{display:inline-block;position:relative}
+.k>span{display:block;animation:ribbon 3.2s cubic-bezier(.45,0,.55,1) infinite alternate;animation-delay:calc(var(--i) * -.28s - 6.4s)}
+.k>.hollow{position:absolute;inset:0;color:transparent;-webkit-text-stroke:.012em var(--accent);animation-name:ribbon-back}
+@keyframes ribbon{from{transform:translateY(-.035em) skewY(-4deg)}to{transform:translateY(.035em) skewY(4deg)}}
+@keyframes ribbon-back{from{transform:translateY(.085em) skewY(5deg)}to{transform:translateY(-.085em) skewY(-5deg)}}
+.paused .k>span{animation-play-state:paused}
+
+/* movimento: roda de cartas */
+.wheel{position:relative;margin:0;padding:0;list-style:none}
+.wheel>*{position:absolute;transition:rotate var(--step) var(--ease-step)}
+.showcase{padding:0 0 var(--s4);text-align:center}
+.fan{height:440px;overflow:hidden}
+.fan>*{left:calc(50% - 105px);top:44px;width:210px;height:320px;transform-origin:50% 800px;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--ink);box-shadow:0 18px 40px rgb(56 59 82 / .25);font:400 2.2rem/1 var(--display);text-transform:uppercase;color:#fff}
+.fan img{width:100%;height:100%;object-fit:cover;object-position:top}
+.fan .word{display:flex;align-items:center;justify-content:center;height:100%;padding:var(--s2)}
+.fan .violet{background:var(--accent)}
+.orbit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s4);align-items:center}
+.cylinder{height:560px;overflow:hidden}
+.cylinder>*{left:40px;top:calc(50% - 68px);width:min(340px,100% - 60px);height:136px;transform-origin:-600px 50%;display:grid;grid-template-columns:auto 1fr;column-gap:var(--s2);align-content:center;align-items:center;padding:var(--s3);border-radius:14px;background:var(--surface);box-shadow:0 14px 30px rgb(56 59 82 / .16)}
+.cylinder img{grid-row:span 2;width:48px;height:48px;object-fit:contain;padding:8px;box-sizing:content-box;background:#fff;border-radius:50%}
+.cylinder b{font:400 2rem/1 var(--display);text-transform:uppercase}
+.cylinder span{font-size:var(--t-s)}
+.cylinder>:nth-child(4n+1){background:var(--accent);color:#fff}
+.cylinder>:nth-child(4n+3){background:var(--ink);color:#fff}
+.motion-toggle{font-size:var(--t-s);padding:.5rem .9rem}
+@media (max-width:820px){
+.fan{height:360px}
+.fan>*{left:calc(50% - 75px);width:150px;height:230px;top:36px;transform-origin:50% 560px;font-size:1.6rem}
+.orbit{grid-template-columns:1fr;gap:0}
+.cylinder{height:460px;margin-inline:-20px}
+.cylinder>*{left:20px;width:calc(100% - 70px);max-width:340px}
+}
+@media (prefers-reduced-motion:reduce){.motion-toggle{display:none}}
+[data-kinetic]{white-space:nowrap}
+.k>.hollow{-webkit-text-stroke:.014em var(--ink)}
+@keyframes ribbon-back{from{transform:translate(.05em,.13em) skewY(7deg)}to{transform:translate(-.03em,-.11em) skewY(-7deg)}}
+.fan{mask:linear-gradient(#000 82%,transparent)}
+@media (max-width:820px){.orbit>div{order:-1}}

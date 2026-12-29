@@ -17,6 +17,7 @@
   --r-control:4px; --r-surface:8px;
   /* movimento */
   --ease:cubic-bezier(.22,1,.36,1); --fast:250ms; --slow:900ms;
+  --step:800ms; --ease-step:cubic-bezier(.76,0,.24,1);
 }
 
 *{box-sizing:border-box}

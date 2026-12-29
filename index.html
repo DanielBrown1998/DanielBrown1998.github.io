@@ -17,7 +17,7 @@
 </header>
 <main id="inicio">
 <section class="hero wrap">
-<h1><span class="first">Daniel <span class="role">Desenvolvedor<br>Flutter</span></span> <span class="last">Brown</span></h1>
+<h1 aria-label="Daniel Brown, Desenvolvedor Flutter"><span class="first"><span data-kinetic>Daniel</span> <span class="role">Desenvolvedor<br>Flutter</span></span> <span class="last" data-kinetic>Brown</span></h1>
 <figure class="portrait"><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 90 27v46L50 96 10 73V27Z"/><path d="M50 12 83 31v38L50 88 17 69V31Z"/><text x="50" y="68">DB</text></svg><img src="assets/image/retrato.webp" alt="Retrato de Daniel Brown" width="720" height="720"></figure>
 <div class="about-me">
 <p class="lead">Sou <strong>Desenvolvedor Flutter</strong> e tomo decisões de arquitetura para o produto aguentar crescer. Levo até a entrega, com Flutter no app e Go no back-end.</p>
@@ -25,6 +25,10 @@
 </div>
 </section>
 
+<section class="showcase" aria-label="Vitrine dos projetos">
+<div class="wheel fan" data-wheel data-step="17" data-min="12"><button type="button" data-project="1" aria-label="Ver o projeto Studie"><img src="assets/studie/studie-1.webp" alt=""></button><button type="button" data-project="0" aria-label="Ver o projeto Doctor Meddie"><img src="assets/image/meddie-tela-poster.jpg" alt=""></button><button type="button" data-project="2" aria-label="Ver o projeto Vendedor"><span class="word violet">Vendedor</span></button><button type="button" data-project="1" aria-label="Ver o projeto Studie"><img src="assets/studie/studie-2.webp" alt=""></button><button type="button" data-project="3" aria-label="Ver o projeto Parceiros"><span class="word ">Parceiros</span></button><button type="button" data-project="1" aria-label="Ver o projeto Studie"><img src="assets/studie/studie-3.webp" alt=""></button></div>
+<button type="button" class="btn ghost motion-toggle" data-motion-toggle aria-pressed="false">Pausar animações</button>
+</section>
 <section class="wrap" id="arquitetura">
 <h2>Cada app pede a sua arquitetura</h2>
 <p class="intro">Escolho a solução pelo problema: rede instável, trabalho pesado, regra que muda, entrega arriscada.</p>
@@ -85,9 +89,9 @@
 <div class="picker" aria-label="Escolher projeto"><button type="button" data-go="0">Doctor Meddie</button><button type="button" data-go="1">Studie</button><button type="button" data-go="2">Vendedor</button><button type="button" data-go="3">Parceiros</button></div>
 </section>
 
-<section class="wrap" id="tecnologias">
-<h2>Tecnologias que costumo usar</h2>
-<ul class="tech"><li class="reveal"><img src="assets/icons/flutter.svg" alt="" width="36" height="36"><b>Flutter</b><span>apps Android, iOS e web</span></li><li class="reveal"><img src="assets/icons/dart.svg" alt="" width="36" height="36"><b>Dart</b><span>linguagem e isolates</span></li><li class="reveal"><img src="assets/icons/go.svg" alt="" width="36" height="36"><b>Go</b><span>APIs e funções</span></li><li class="reveal"><img src="assets/icons/postgresql.svg" alt="" width="36" height="36"><b>PostgreSQL</b><span>dados relacionais</span></li><li class="reveal"><img src="assets/icons/firebase.svg" alt="" width="36" height="36"><b>Firebase</b><span>serviços do app</span></li><li class="reveal"><img src="assets/icons/googlecloud.svg" alt="" width="36" height="36"><b>Cloud Functions</b><span>back-end stateless</span></li><li class="reveal"><img src="assets/icons/github.svg" alt="" width="36" height="36"><b>Git e GitHub</b><span>versionamento e revisão</span></li><li class="reveal"><img src="assets/icons/githubactions.svg" alt="" width="36" height="36"><b>GitHub Actions</b><span>CI/CD</span></li></ul>
+<section class="wrap orbit" id="tecnologias">
+<ul class="wheel cylinder" data-wheel data-step="16" data-min="8"><li><img src="assets/icons/flutter.svg" alt="" width="36" height="36"><b>Flutter</b><span>apps Android, iOS e web</span></li><li><img src="assets/icons/dart.svg" alt="" width="36" height="36"><b>Dart</b><span>linguagem e isolates</span></li><li><img src="assets/icons/go.svg" alt="" width="36" height="36"><b>Go</b><span>APIs e funções</span></li><li><img src="assets/icons/postgresql.svg" alt="" width="36" height="36"><b>PostgreSQL</b><span>dados relacionais</span></li><li><img src="assets/icons/firebase.svg" alt="" width="36" height="36"><b>Firebase</b><span>serviços do app</span></li><li><img src="assets/icons/googlecloud.svg" alt="" width="36" height="36"><b>Cloud Functions</b><span>back-end stateless</span></li><li><img src="assets/icons/github.svg" alt="" width="36" height="36"><b>Git e GitHub</b><span>versionamento e revisão</span></li><li><img src="assets/icons/githubactions.svg" alt="" width="36" height="36"><b>GitHub Actions</b><span>CI/CD</span></li></ul>
+<div><h2>Tecnologias que costumo usar</h2><p class="intro">Do app ao back-end: o que uso para construir, testar e publicar.</p></div>
 </section>
 
 <section class="wrap" id="experiencia">
@@ -104,6 +108,7 @@
 </div></section>
 </main>
 <dialog class="viewer" aria-label="Tela ampliada"><form method="dialog"><button class="btn">Fechar</button></form><img src="" alt=""></dialog>
+<script src="motion.js" defer></script>
 <script src="app.js"></script>
 </body>
 </html>
